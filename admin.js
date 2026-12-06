@@ -6,25 +6,34 @@ const supabase = createClient(
   "sb_publishable_THQ_2Ebco73FDsnvd0KNxQ_4pzUDTb2"
 );
 
-async function initializeAdmin() {
-  const { data: sessionData, error: sessionError } =
-    await supabase.auth.getSession();
+const sections = {
+  overview: "داشبورد اصلی",
+  classes: "مدیریت کلاس‌ها",
+  teachers: "مدیریت معلمان",
+  attendance: "حضور و غیاب",
+  reports: "گزارش‌ها"
+};
 
-  if (sessionError || !sessionData.session) {
+async function initializeAdmin() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error || !data.session) {
     window.location.replace("index.html");
     return;
   }
 
-  const user = sessionData.session.user;
-
-  const { data: profile, error } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("full_name, role, is_active")
-    .eq("id", user.id)
+    .eq("id", data.session.user.id)
     .single();
 
-  if (error || !profile || !profile.is_active ||
-      profile.role !== "admin") {
+  if (
+    profileError ||
+    !profile ||
+    !profile.is_active ||
+    profile.role !== "admin"
+  ) {
     await supabase.auth.signOut();
     window.location.replace("index.html");
     return;
@@ -34,7 +43,8 @@ async function initializeAdmin() {
     profile.full_name;
 
   setupNavigation();
-  loadDashboard();
+  setupLogout();
+  await loadDashboard();
 }
 
 function setupNavigation() {
@@ -42,37 +52,41 @@ function setupNavigation() {
     button.addEventListener("click", () => {
       const name = button.dataset.section;
 
+      if (!sections[name]) return;
+
       document.querySelectorAll(".dashboard-section")
-        .forEach(section => section.hidden = true);
+        .forEach(section => {
+          section.hidden = true;
+        });
 
       const target = document.getElementById(name + "Section");
 
       if (target) target.hidden = false;
 
       document.querySelectorAll(".menu-item")
-        .forEach(item => item.classList.remove("active"));
+        .forEach(item => {
+          item.classList.remove("active");
+        });
 
       button.classList.add("active");
 
-      const titles = {
-        overview: "داشبورد اصلی",
-        classes: "مدیریت کلاس‌ها",
-        teachers: "مدیریت معلمان",
-        attendance: "حضور و غیاب",
-        reports: "گزارش‌ها"
-      };
-
       document.getElementById("sectionTitle").textContent =
-        titles[name] || "داشبورد";
+        sections[name];
     });
   });
+}
 
+function setupLogout() {
   document.getElementById("logoutButton")
     .addEventListener("click", async () => {
+      const button = document.getElementById("logoutButton");
+      button.disabled = true;
+
       const { error } = await supabase.auth.signOut();
 
       if (error) {
-        alert("خطا در خروج از حساب");
+        alert("خروج انجام نشد: " + error.message);
+        button.disabled = false;
         return;
       }
 
@@ -81,13 +95,41 @@ function setupNavigation() {
 }
 
 async function loadDashboard() {
-  const { count, error } = await supabase
-    .from("classes")
-    .select("*", { count: "exact", head: true });
+  const { count: classCount, error: classError } =
+    await supabase
+      .from("classes")
+      .select("*", { count: "exact", head: true });
 
-  if (!error) {
+  if (!classError) {
     document.getElementById("classCount").textContent =
-      count ?? 0;
+      classCount ?? 0;
+  }
+
+  const { count: teacherCount, error: teacherError } =
+    await supabase
+      .from("profiles")
+      .select("*", { count: "exact", head: true })
+      .eq("role", "teacher")
+      .eq("is_active", true);
+
+  if (!teacherError) {
+    document.getElementById("teacherCount").textContent =
+      teacherCount ?? 0;
+  }
+
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Tehran"
+  });
+
+  const { count: sessionCount, error: sessionError } =
+    await supabase
+      .from("attendance_sessions")
+      .select("*", { count: "exact", head: true })
+      .eq("session_date", today);
+
+  if (!sessionError) {
+    document.getElementById("sessionCount").textContent =
+      sessionCount ?? 0;
   }
 }
 
