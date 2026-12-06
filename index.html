@@ -5,15 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <title>سامانه حضور و غیاب | هنرستان علم و فن</title>
+  <title>ورود | سامانه حضور و غیاب علم و فن</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- صفحه ورود -->
   <main class="login-container" id="loginPage">
     <section class="login-card">
+
       <div class="school-logo">ع</div>
+
       <h1>هنرستان علم و فن</h1>
       <p class="subtitle">سامانه هوشمند مدیریت حضور و غیاب</p>
 
@@ -24,125 +25,32 @@
 
       <form id="loginForm">
         <label for="email">ایمیل</label>
-        <input type="email" id="email" required placeholder="ایمیل حساب کاربری">
+        <input
+          type="email"
+          id="email"
+          required
+          placeholder="ایمیل حساب کاربری"
+        >
 
         <label for="password">رمز عبور</label>
-        <input type="password" id="password" required placeholder="رمز عبور">
+        <input
+          type="password"
+          id="password"
+          required
+          placeholder="رمز عبور"
+        >
 
-        <button type="submit" id="loginButton">ورود به سامانه</button>
+        <button type="submit" id="loginButton">
+          ورود به سامانه
+        </button>
+
         <p id="loginMessage" role="status"></p>
       </form>
 
       <footer>هنرستان علم و فن</footer>
+
     </section>
   </main>
-
-  <!-- داشبورد -->
-  <div class="dashboard" id="dashboardPage" hidden>
-
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-logo">ع</div>
-        <div>
-          <strong>علم و فن</strong>
-          <small>سامانه مدیریت</small>
-        </div>
-      </div>
-
-      <nav class="sidebar-menu">
-        <button class="menu-item active" data-section="overview">داشبورد اصلی</button>
-        <button class="menu-item" data-section="classes">مدیریت کلاس‌ها</button>
-        <button class="menu-item" data-section="teachers">مدیریت معلمان</button>
-        <button class="menu-item" data-section="attendance">حضور و غیاب</button>
-        <button class="menu-item" data-section="reports">گزارش‌ها</button>
-      </nav>
-
-      <button id="logoutButton" class="logout-button">خروج از حساب</button>
-    </aside>
-
-    <main class="dashboard-main">
-      <header class="topbar">
-        <div>
-          <h1 id="sectionTitle">داشبورد اصلی</h1>
-          <p>مدیریت هوشمند هنرستان علم و فن</p>
-        </div>
-        <div class="admin-info">
-          <div class="admin-avatar">م</div>
-          <span id="adminName">مدیر سامانه</span>
-        </div>
-      </header>
-
-      <section id="overviewSection" class="dashboard-section">
-        <div class="welcome-panel">
-          <div>
-            <span>پنل مدیریت</span>
-            <h2>خوش آمدید 👋</h2>
-            <p>به سامانه حضور و غیاب هنرستان علم و فن خوش آمدید.</p>
-          </div>
-          <div class="welcome-icon">✦</div>
-        </div>
-
-        <div class="stats-grid">
-          <article class="stat-card">
-            <span>تعداد کلاس‌ها</span>
-            <strong id="classCount">۱۲</strong>
-            <small>کلاس آموزشی</small>
-          </article>
-
-          <article class="stat-card">
-            <span>تعداد معلمان</span>
-            <strong id="teacherCount">۰</strong>
-            <small>حساب معلم</small>
-          </article>
-
-          <article class="stat-card">
-            <span>جلسات امروز</span>
-            <strong id="sessionCount">۰</strong>
-            <small>جلسه حضور و غیاب</small>
-          </article>
-        </div>
-
-        <div class="content-card">
-          <h3>دسترسی سریع</h3>
-          <p>از منوی کناری برای مدیریت بخش‌های مختلف سامانه استفاده کنید.</p>
-        </div>
-      </section>
-
-      <section id="classesSection" class="dashboard-section" hidden>
-        <div class="content-card">
-          <h3>مدیریت کلاس‌ها</h3>
-          <p>فهرست کلاس‌های هنرستان در این بخش نمایش داده می‌شود.</p>
-          <div id="classesList"></div>
-        </div>
-      </section>
-
-      <section id="teachersSection" class="dashboard-section" hidden>
-        <div class="content-card">
-          <h3>مدیریت معلمان</h3>
-          <p>مدیریت حساب‌ها و تخصیص کلاس به معلمان.</p>
-          <div id="teachersList"></div>
-        </div>
-      </section>
-
-      <section id="attendanceSection" class="dashboard-section" hidden>
-        <div class="content-card">
-          <h3>حضور و غیاب</h3>
-          <p>مدیریت جلسات حضور و غیاب.</p>
-        </div>
-      </section>
-
-      <section id="reportsSection" class="dashboard-section" hidden>
-        <div class="content-card">
-          <h3>گزارش‌ها</h3>
-          <p>گزارش‌های حضور و غیاب در این بخش قرار می‌گیرند.</p>
-        </div>
-      </section>
-
-      <footer class="dashboard-footer">
-        سامانه هوشمند حضور و غیاب هنرستان علم و فن
-      </footer>
-    </main>
-  </div>
 
   <script type="module" src="app.js"></script>
 </body>
