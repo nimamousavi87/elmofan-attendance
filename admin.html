@@ -60,7 +60,6 @@
       </div>
 
       <div class="stats-grid">
-
         <article class="stat-card">
           <span>تعداد کلاس‌ها</span>
           <strong id="classCount">۱۲</strong>
@@ -78,7 +77,6 @@
           <strong id="sessionCount">۰</strong>
           <small>جلسه ثبت‌شده</small>
         </article>
-
       </div>
 
       <div class="content-card">
@@ -98,27 +96,71 @@
 
     <section id="teachersSection" class="dashboard-section" hidden>
       <div class="content-card">
-        <h3>مدیریت معلمان</h3>
-        <p>ایجاد حساب کاربری و اختصاص کلاس به معلمان</p>
 
-        <button id="showTeacherForm">افزودن معلم جدید</button>
+        <h3>مدیریت معلمان</h3>
+        <p>ساخت حساب کاربری و اختصاص کلاس به معلمان</p>
+
+        <button type="button" id="showTeacherForm">
+          + افزودن معلم جدید
+        </button>
 
         <div id="teacherFormContainer" hidden>
-          <form id="teacherForm">
-            <label for="teacherName">نام و نام خانوادگی</label>
-            <input id="teacherName" type="text" required>
 
-            <label for="teacherEmail">ایمیل</label>
-            <input id="teacherEmail" type="email" required>
+          <form id="teacherForm">
+
+            <label for="teacherName">نام و نام خانوادگی معلم</label>
+            <input
+              id="teacherName"
+              type="text"
+              placeholder="مثلاً علی محمدی"
+              minlength="3"
+              maxlength="100"
+              required
+            >
+
+            <label for="teacherUsername">نام کاربری</label>
+            <input
+              id="teacherUsername"
+              type="text"
+              placeholder="مثلاً ali.mohammadi"
+              minlength="4"
+              maxlength="30"
+              autocomplete="off"
+              required
+            >
 
             <label for="teacherPassword">رمز عبور اولیه</label>
-            <input id="teacherPassword" type="password" required minlength="8">
+            <input
+              id="teacherPassword"
+              type="password"
+              placeholder="حداقل ۸ کاراکتر"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            >
 
-            <button type="submit">ثبت معلم</button>
+            <div class="form-group">
+              <label>انتخاب کلاس‌های معلم</label>
+              <p>معلم می‌تواند یک یا چند کلاس داشته باشد.</p>
+              <div id="teacherClasses">
+                در حال دریافت فهرست کلاس‌ها...
+              </div>
+            </div>
+
+            <button type="submit" id="createTeacherButton">
+              ساخت حساب معلم
+            </button>
+
+            <p id="teacherFormMessage"></p>
+
           </form>
+
         </div>
 
-        <div id="teachersList">در حال آماده‌سازی...</div>
+        <div id="teachersList">
+          در حال آماده‌سازی فهرست معلمان...
+        </div>
+
       </div>
     </section>
 
