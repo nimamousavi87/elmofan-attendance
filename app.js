@@ -14,7 +14,7 @@ if (loginForm) {
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+    const identifier = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
     loginButton.disabled = true;
@@ -22,12 +22,28 @@ if (loginForm) {
     loginMessage.textContent = "";
 
     try {
+      let email;
+
+      if (identifier.includes("@")) {
+        // ورود مدیر با ایمیل
+        email = identifier;
+      } else {
+        // ورود معلم با نام کاربری
+        const username = identifier.toLowerCase();
+
+        if (!/^[a-z0-9._-]{4,30}$/.test(username)) {
+          throw new Error("نام کاربری معتبر نیست.");
+        }
+
+        email = `${username}@accounts.elmofan.example.com`;
+      }
+
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password
       });
 
-      if (error) throw error;
+      if (error) throw new Error("نام کاربری یا رمز عبور اشتباه است.");
 
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
@@ -43,9 +59,9 @@ if (loginForm) {
       }
 
       if (profile.role === "admin") {
-        window.location.href = "admin.html";
+        window.location.replace("admin.html");
       } else if (profile.role === "teacher") {
-        window.location.href = "teacher.html";
+        window.location.replace("teacher.html");
       } else {
         await supabase.auth.signOut();
         throw new Error("نقش کاربری معتبر نیست.");
