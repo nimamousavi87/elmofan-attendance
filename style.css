@@ -1,1 +1,140 @@
 
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: #101827;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+}
+
+.login-card {
+  background: #1b2638;
+  border: 1px solid #344256;
+  border-radius: 22px;
+  padding: 35px 28px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.school-logo {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: #2563eb;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.subtitle {
+  color: #9caec4;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.login-heading {
+  margin: 35px 0 22px;
+  text-align: right;
+}
+
+.login-heading h2 {
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.login-heading p {
+  color: #9caec4;
+  font-size: 12px;
+}
+
+form {
+  text-align: right;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 17px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid #3b4b61;
+  background: #111c2d;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #3b82f6;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 11px;
+  background: #2563eb;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#loginMessage {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #fca5a5;
+}
+
+footer {
+  margin-top: 30px;
+  color: #718096;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 22px;
+  }
+}
