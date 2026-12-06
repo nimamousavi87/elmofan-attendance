@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const SUPABASE_URL = "https://jwebvcsbepfvfrcpotjc.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY = "کلید sb_publishable خودت";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_THQ_2Ebco73FDsnvd0KNxQ_4pzUDTb2";
 
 const supabase = createClient(
   SUPABASE_URL,
@@ -21,6 +21,7 @@ loginForm.addEventListener("submit", async (event) => {
   const password = document.getElementById("password").value;
 
   loginButton.disabled = true;
+  loginMessage.style.color = "#fbbf24";
   loginMessage.textContent = "در حال بررسی اطلاعات...";
 
   try {
@@ -46,7 +47,7 @@ loginForm.addEventListener("submit", async (event) => {
 
     loginMessage.style.color = "#86efac";
     loginMessage.textContent =
-      `خوش آمدید ${profile.full_name}؛ ورود شما با موفقیت انجام شد. نقش: ${profile.role === "admin" ? "مدیر" : "معلم"}`;
+      `خوش آمدید ${profile.full_name}؛ ورود موفق بود.`;
 
   } catch (error) {
     loginMessage.style.color = "#fca5a5";
