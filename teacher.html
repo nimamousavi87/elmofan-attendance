@@ -1,1 +1,179 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>پنل معلم | هنرستان علم و فن</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">ع</div>
+      <div>
+        <strong>هنرستان علم و فن</strong>
+        <small>پنل معلم</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <button class="menu-item active" data-section="overview">
+        داشبورد اصلی
+      </button>
+      <button class="menu-item" data-section="sessions">
+        جلسات حضور و غیاب
+      </button>
+      <button class="menu-item" data-section="history">
+        سوابق حضور و غیاب
+      </button>
+    </nav>
+
+    <button id="teacherLogout" class="logout-button">
+      خروج از حساب
+    </button>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="topbar">
+      <div>
+        <h1 id="sectionTitle">داشبورد معلم</h1>
+        <p>سامانه حضور و غیاب هنرستان علم و فن</p>
+      </div>
+
+      <div class="admin-info">
+        <div class="admin-avatar">م</div>
+        <span id="teacherName">معلم</span>
+      </div>
+    </header>
+
+    <!-- داشبورد -->
+    <section id="overviewSection" class="dashboard-section">
+
+      <div class="welcome-panel">
+        <div>
+          <span>پنل اختصاصی معلم</span>
+          <h2>خوش آمدید 👋</h2>
+          <p>از این بخش می‌توانید جلسات حضور و غیاب کلاس‌های خود را مدیریت کنید.</p>
+        </div>
+        <div class="welcome-icon">✦</div>
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span>کلاس‌های من</span>
+          <strong id="myClassCount">۰</strong>
+          <small>کلاس اختصاص‌یافته</small>
+        </article>
+
+        <article class="stat-card">
+          <span>جلسات امروز</span>
+          <strong id="myTodaySessions">۰</strong>
+          <small>جلسه ثبت‌شده</small>
+        </article>
+
+        <article class="stat-card">
+          <span>کل جلسات</span>
+          <strong id="myTotalSessions">۰</strong>
+          <small>تمام جلسات</small>
+        </article>
+
+      </div>
+
+      <div class="content-card">
+        <h3>شروع سریع</h3>
+        <p>برای ایجاد لینک حضور و غیاب، وارد بخش جلسات شوید.</p>
+        <button class="primary-button" data-goto="sessions">
+          ایجاد جلسه جدید
+        </button>
+      </div>
+
+    </section>
+
+    <!-- جلسات -->
+    <section id="sessionsSection" class="dashboard-section" hidden>
+
+      <div class="content-card">
+        <h3>ایجاد جلسه حضور و غیاب</h3>
+        <p>کلاس موردنظر را انتخاب کنید و لینک حضور و غیاب بسازید.</p>
+
+        <form id="sessionForm">
+
+          <label for="classSelect">انتخاب کلاس</label>
+          <select id="classSelect" required>
+            <option value="">در حال دریافت کلاس‌ها...</option>
+          </select>
+
+          <label for="sessionTitle">عنوان جلسه</label>
+          <input
+            type="text"
+            id="sessionTitle"
+            placeholder="مثلاً حضور و غیاب جلسه امروز"
+            required
+          >
+
+          <label for="sessionDate">تاریخ جلسه (شمسی)</label>
+          <input
+            type="text"
+            id="sessionDate"
+            placeholder="۱۴۰۵/۰۹/۱۵"
+            required
+          >
+
+          <button type="submit" id="createSessionButton">
+            ساخت لینک حضور و غیاب
+          </button>
+
+          <p id="sessionMessage" role="status"></p>
+
+        </form>
+
+        <div id="generatedLinkBox" hidden>
+          <h3>لینک جلسه ساخته شد</h3>
+          <input id="generatedLink" type="text" readonly>
+          <button type="button" id="copyLinkButton">
+            کپی لینک
+          </button>
+        </div>
+
+      </div>
+
+      <div class="content-card">
+        <h3>جلسات اخیر من</h3>
+        <div id="sessionsList">
+          در حال دریافت اطلاعات...
+        </div>
+      </div>
+
+    </section>
+
+    <!-- سوابق -->
+    <section id="historySection" class="dashboard-section" hidden>
+
+      <div class="content-card">
+        <h3>سوابق حضور و غیاب</h3>
+        <p>در این بخش می‌توانید جلسات قبلی و فهرست دانش‌آموزان حاضر را مشاهده کنید.</p>
+        <div id="historyList">
+          در حال دریافت اطلاعات...
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      سامانه هوشمند حضور و غیاب هنرستان علم و فن
+    </footer>
+
+  </main>
+</div>
+
+<script type="module" src="teacher.js"></script>
+</body>
+</html>
+
