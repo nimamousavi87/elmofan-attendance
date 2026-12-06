@@ -135,41 +135,42 @@ function setupLogout() {
     });
 }
 
+// دریافت تمام کلاس‌های هنرستان برای همه معلمان
 async function loadTeacherClasses() {
   const select = document.getElementById("classSelect");
+  const countElement = document.getElementById("myClassCount");
+
+  select.innerHTML = '<option value="">در حال دریافت کلاس‌ها...</option>';
 
   const { data, error } = await supabase
-    .from("teacher_classes")
-    .select(`
-      class_id,
-      classes (
-        id,
-        class_name,
-        grade,
-        field
-      )
-    `)
-    .eq("teacher_id", currentUser.id);
+    .from("classes")
+    .select("id, class_name, grade, field")
+    .order("grade")
+    .order("field");
 
   select.innerHTML = '<option value="">انتخاب کلاس</option>';
 
   if (error) {
     select.innerHTML = '<option value="">خطا در دریافت کلاس‌ها</option>';
-    console.error(error);
+    countElement.textContent = "0";
+    console.error("خطای دریافت کلاس‌ها:", error);
     return;
   }
 
-  (data || []).forEach(item => {
-    if (!item.classes) return;
+  if (!data || data.length === 0) {
+    select.innerHTML = '<option value="">کلاسی ثبت نشده است</option>';
+    countElement.textContent = "0";
+    return;
+  }
 
+  data.forEach(item => {
     const option = document.createElement("option");
-    option.value = item.classes.id;
-    option.textContent = item.classes.class_name;
+    option.value = item.id;
+    option.textContent = item.class_name;
     select.appendChild(option);
   });
 
-  document.getElementById("myClassCount").textContent =
-    (data || []).filter(item => item.classes).length;
+  countElement.textContent = data.length;
 }
 
 function setupSessionForm() {
