@@ -20,24 +20,29 @@
 
       <div class="login-heading">
         <h2>ورود به سامانه</h2>
-        <p>اطلاعات حساب کاربری خود را وارد کنید.</p>
+        <p>نام کاربری یا ایمیل و رمز عبور خود را وارد کنید.</p>
       </div>
 
       <form id="loginForm">
-        <label for="email">ایمیل</label>
+
+        <label for="email">نام کاربری یا ایمیل</label>
         <input
-          type="email"
+          type="text"
           id="email"
+          name="username"
           required
-          placeholder="ایمیل حساب کاربری"
+          placeholder="نام کاربری یا ایمیل"
+          autocomplete="username"
         >
 
         <label for="password">رمز عبور</label>
         <input
           type="password"
           id="password"
+          name="password"
           required
           placeholder="رمز عبور"
+          autocomplete="current-password"
         >
 
         <button type="submit" id="loginButton">
@@ -45,6 +50,7 @@
         </button>
 
         <p id="loginMessage" role="status"></p>
+
       </form>
 
       <footer>هنرستان علم و فن</footer>
