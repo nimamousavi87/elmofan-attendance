@@ -1,4 +1,5 @@
 
+
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
@@ -45,6 +46,7 @@ async function initializeAdmin() {
   setupNavigation();
   setupLogout();
   setupTeacherForm();
+
   await loadDashboard();
 }
 
@@ -72,7 +74,6 @@ function setupNavigation() {
         sections[name];
 
       if (name === "teachers") {
-        await loadTeacherClasses();
         await loadTeachersList();
       }
 
@@ -137,59 +138,14 @@ function setupTeacherForm() {
   const container = document.getElementById("teacherFormContainer");
   const form = document.getElementById("teacherForm");
 
-  showButton.addEventListener("click", async () => {
+  showButton.addEventListener("click", () => {
     container.hidden = !container.hidden;
-
-    if (!container.hidden) {
-      await loadTeacherClasses();
-    }
   });
 
   form.addEventListener("submit", createTeacher);
 }
 
-// دریافت کلاس‌ها برای انتخاب
-async function loadTeacherClasses() {
-  const container = document.getElementById("teacherClasses");
-
-  container.textContent = "در حال دریافت کلاس‌ها...";
-
-  const { data, error } = await supabase
-    .from("classes")
-    .select("id, class_name")
-    .order("class_name");
-
-  if (error) {
-    container.textContent = "خطا در دریافت کلاس‌ها";
-    console.error(error);
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    container.textContent = "هنوز کلاسی ساخته نشده است.";
-    return;
-  }
-
-  container.replaceChildren();
-
-  data.forEach(item => {
-    const label = document.createElement("label");
-    label.className = "teacher-class-option";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.name = "teacherClass";
-    checkbox.value = item.id;
-
-    const span = document.createElement("span");
-    span.textContent = item.class_name;
-
-    label.append(checkbox, span);
-    container.appendChild(label);
-  });
-}
-
-// ساخت حساب معلم
+// ساخت حساب معلم بدون انتخاب کلاس
 async function createTeacher(event) {
   event.preventDefault();
 
@@ -201,14 +157,10 @@ async function createTeacher(event) {
   const username = document.getElementById("teacherUsername").value.trim().toLowerCase();
   const password = document.getElementById("teacherPassword").value;
 
-  const classIds = Array.from(
-    document.querySelectorAll('input[name="teacherClass"]:checked')
-  ).map(input => input.value);
-
   message.textContent = "";
 
-  if (classIds.length === 0) {
-    message.textContent = "حداقل یک کلاس انتخاب کنید.";
+  if (fullName.length < 3) {
+    message.textContent = "نام و نام خانوادگی را کامل وارد کنید.";
     return;
   }
 
@@ -233,15 +185,12 @@ async function createTeacher(event) {
         body: {
           full_name: fullName,
           username,
-          password,
-          class_ids: classIds
+          password
         }
       }
     );
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     if (!data || !data.success) {
       throw new Error(data?.error || "ساخت حساب ناموفق بود.");
@@ -298,24 +247,6 @@ async function loadTeachersList() {
     return;
   }
 
-  const { data: assignments, error: assignmentError } = await supabase
-    .from("teacher_classes")
-    .select("teacher_id, class_id");
-
-  if (assignmentError) {
-    container.textContent = "خطا در دریافت کلاس‌های معلمان";
-    console.error(assignmentError);
-    return;
-  }
-
-  const { data: classes } = await supabase
-    .from("classes")
-    .select("id, class_name");
-
-  const classNames = new Map(
-    (classes || []).map(item => [item.id, item.class_name])
-  );
-
   container.replaceChildren();
 
   teachers.forEach(teacher => {
@@ -326,19 +257,12 @@ async function loadTeachersList() {
     name.textContent = teacher.full_name;
 
     const username = document.createElement("p");
-    username.textContent = "نام کاربری: " + (teacher.username || "ثبت نشده");
-
-    const teacherClassNames = (assignments || [])
-      .filter(item => item.teacher_id === teacher.id)
-      .map(item => classNames.get(item.class_id))
-      .filter(Boolean);
-
-    const classText = document.createElement("p");
-    classText.textContent =
-      "کلاس‌ها: " + (teacherClassNames.join("، ") || "بدون کلاس");
+    username.textContent =
+      "نام کاربری: " + (teacher.username || "ثبت نشده");
 
     const status = document.createElement("p");
-    status.textContent = teacher.is_active ? "وضعیت: فعال" : "وضعیت: غیرفعال";
+    status.textContent =
+      teacher.is_active ? "وضعیت: فعال" : "وضعیت: غیرفعال";
 
     const toggleButton = document.createElement("button");
     toggleButton.type = "button";
@@ -350,7 +274,7 @@ async function loadTeachersList() {
       await toggleTeacherStatus(teacher.id, !teacher.is_active);
     });
 
-    card.append(name, username, classText, status, toggleButton);
+    card.append(name, username, status, toggleButton);
     container.appendChild(card);
   });
 }
